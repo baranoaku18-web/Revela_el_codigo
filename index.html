@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+
+
+<title>Descubre el mensaje oculto</title>
+
+<script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+
+<link rel="manifest" href="manifest.json">
+
+
+</head>
+
+<body>
+
+
+    <script src="carga.js"></script>
+    <script src="inicio.js"></script>
+    <script src="juego.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js")
+      .then((registration) => {
+        console.log("Service Worker registrado:", registration.scope);
+      })
+      .catch((error) => {
+        console.log("Error al registrar Service Worker:", error);
+      });
+  });
+}
+</script>
+
+</body>
+</html>
